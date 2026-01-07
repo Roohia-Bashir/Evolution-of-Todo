@@ -1,55 +1,80 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+
+- Version change: 0.0.0 → 0.1.0
+- Modified principles:
+  - N/A (template placeholders → concrete principles)
+- Added sections:
+  - Additional Constraints (Phase I constraints + standards)
+  - Development Workflow (spec-driven workflow + quality gates)
+- Removed sections:
+  - N/A
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md (Constitution Check remains generic)
+  - ✅ .specify/templates/spec-template.md (no constitution-specific refs)
+  - ✅ .specify/templates/tasks-template.md (no constitution-specific refs)
+- Deferred TODOs:
+  - none
+-->
+
+# Multi-Phase Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Specification-First Development (Non-Negotiable)
+All requirements MUST be defined in `/specs` (spec.md → plan.md → tasks.md) before any implementation
+work begins. Specs are the source of truth and must describe behavior, commands, and edge cases.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Deterministic, Predictable Behavior
+For the same inputs, the system MUST produce the same outputs. Avoid nondeterminism (time-based
+behavior, randomness, environment-dependent output) unless explicitly specified.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Smallest Viable Change (No Feature Creep)
+Changes MUST be limited to what is specified. Do not add unrequested "nice-to-haves", refactors,
+or extra configurability. If a requirement is ambiguous or missing, stop and clarify rather than
+assuming.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Separation of Concerns Across Phases
+Each phase MUST be independently functional with clear boundaries. New phases MUST build on prior
+phases without breaking backward compatibility.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Clear Error Handling and User Feedback
+No silent failures. Errors MUST be explicit, human-readable, and consistent. Where applicable,
+error output MUST be separated from normal output.
 
-### [PRINCIPLE_6_NAME]
+### Simplicity Before Optimization
+Prefer simple, direct implementations over premature abstractions or optimizations. Optimize only
+when required by the specification.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+- **Phase I constraints** (NON-NEGOTIABLE):
+  - MUST NOT use databases
+  - MUST NOT use file persistence
+  - MUST NOT use web frameworks
+- **Interface**: Console/CLI output MUST be human-readable and consistent.
+- **Python**: Code MUST follow PEP 8.
+- **Dependencies**: Avoid unnecessary dependencies.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow & Quality Gates
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Spec-driven workflow**: Do not implement without corresponding spec artifacts under `/specs`.
+- **Backward compatibility**: Changes MUST preserve previously specified behavior unless explicitly
+  revised in a new spec.
+- **Review discipline**: Every change MUST be traceable to a spec requirement; if not traceable,
+  it is out of scope.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- The constitution supersedes other practices and templates.
+- Amendments MUST be documented as a version bump and must keep the system coherent with existing
+  specs.
+- Versioning policy:
+  - MAJOR: backward-incompatible governance/principle removals or redefinitions
+  - MINOR: new principle/section or materially expanded guidance
+  - PATCH: clarifications, wording, typo fixes
+- Compliance checks:
+  - Specs in `/specs` MUST remain the source of truth.
+  - Phase I constraints MUST be enforced for Phase I work.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 0.1.0 | **Ratified**: 2026-01-06 | **Last Amended**: 2026-01-06

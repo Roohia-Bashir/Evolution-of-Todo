@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Python (3.13+ required by spec; implementation environment may use a different + Standard library only (no unnecessary dependencies). Environment tooling: (001-todo-cli)
+- In-memory only (no files, no databases) (001-todo-cli)
+
+## Recent Changes
+- 001-todo-cli: Added Python (3.13+ required by spec; implementation environment may use a different + Standard library only (no unnecessary dependencies). Environment tooling:

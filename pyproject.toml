@@ -1,0 +1,36 @@
+[project]
+name = "h2-phase1"
+version = "0.1.0"
+description = "A simple TODO CLI application"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "questionary>=2.0.1",
+]
+
+[project.scripts]
+todo = "src.cli.app:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
